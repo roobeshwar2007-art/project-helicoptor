@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Helicopter ESP32-C3 Firmware Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --target-size: 24px;
+      --bg-light: #f1f5f9;
+      --bg-dark: #0b1118;
+      --card-light: #ffffff;
+      --card-dark: #131c26;
+      --border-light: #cbd5e1;
+      --border-dark: #2a3a4d;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0369a1;
+      --accent-dark: #38bdf8;
+
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --card: var(--card-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding:
+        max(1.25rem, env(safe-area-inset-top, 0px))
+        max(1rem, env(safe-area-inset-right, 0px))
+        max(1.5rem, env(safe-area-inset-bottom, 0px))
+        max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    .wrap {
+      max-inline-size: 980px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    h1, h2 { margin: 0; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; color: var(--muted); }
+    img { max-inline-size: 100%; block-size: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+    h1 { font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem); }
+    h2 { font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    esp-web-install-button button, a.btn {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a.btn {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    ul { margin: 0; padding-inline-start: 1.2rem; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="card">
+      <span class="badge">ESP32-C3 Mini • GPIO 5 MOSFET Driver</span>
+      <h1>Helicopter Firmware Web Flasher</h1>
+      <p>Plug your ESP32-C3 Mini over USB-C in Chrome or Microsoft Edge, choose a firmware below, and flash directly from your browser.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <span class="badge">Recommended • Mobile Wi-Fi Control</span>
+        <h2>1. Web Dashboard (DronePad)</h2>
+        <ul>
+          <li>Creates Wi-Fi AP <strong>Heli-DronePad</strong> (Pass: <code>12345678</code>)</li>
+          <li>Control UI at <code>http://192.168.4.1/</code></li>
+          <li>0% throttle arm lock + 450 ms failsafe</li>
+        </ul>
+        <esp-web-install-button manifest="./web-dashboard/manifest.json"></esp-web-install-button>
+        <a class="btn" href="./web-dashboard/heli-c3-web-dronepad-merged.bin" download>Download Merged .bin (0x0)</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Separate • Airborne Receiver</span>
+        <h2>2. ESP-NOW Receiver (C3)</h2>
+        <ul>
+          <li>Listens on ESP-NOW Channel 1 (CRC-8 packets)</li>
+          <li>16 kHz PWM on GPIO 5 + slew-rate limiter</li>
+          <li>500 ms link-loss failsafe cut</li>
+        </ul>
+        <esp-web-install-button manifest="./espnow-receiver/manifest.json"></esp-web-install-button>
+        <a class="btn" href="./espnow-receiver/c3-espnow-rx-merged.bin" download>Download Merged .bin (0x0)</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Separate • Shrike-fi ESP32-S3 TX</span>
+        <h2>3. ESP-NOW Transmitter (FS-i6)</h2>
+        <ul>
+          <li>Reads FlySky FS-i6 Trainer PPM on <code>GPIO 18</code></li>
+          <li>Switch (Ch5) &amp; Stick Arm + zero-throttle lock</li>
+          <li>Broadcasts 50 Hz ESP-NOW (Ch 1) to C3 RX</li>
+        </ul>
+        <esp-web-install-button manifest="./espnow-tx/manifest.json"></esp-web-install-button>
+        <a class="btn" href="./espnow-tx/shrikefi-s3-ppm-tx-merged.bin" download>Download Merged .bin (0x0)</a>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>MOSFET Motor Driver Circuit (GPIO 5)</h2>
+      <p>Logic-level N-MOSFET + 10 kΩ gate pull-down resistor + Schottky flyback diode (1N5819 / SS34).</p>
+      <img src="./images/mosfet-motor-driver-circuit.png" alt="ESP32-C3 MOSFET motor driver schematic with 10k resistor and Schottky diode">
+    </section>
+  </main>
+</body>
+</html>

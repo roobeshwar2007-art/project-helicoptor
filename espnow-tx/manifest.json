@@ -1,0 +1,17 @@
+{
+  "name": "Heli Shrike-fi S3 FlySky PPM Transmitter",
+  "version": "1.0.0",
+  "home_assistant_domain": "esphome",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "./shrikefi-s3-ppm-tx-merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
